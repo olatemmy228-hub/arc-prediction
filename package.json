@@ -1,0 +1,45 @@
+{
+  "name": "arc-oracle-predictions",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "dev:with-contracts": "npm run compile && vite --host 0.0.0.0 --port 5173",
+    "build": "npm run compile && vite build",
+    "preview": "vite preview",
+    "compile": "node scripts/compile-contracts.mjs",
+    "test:contracts": "npm run compile && node scripts/test-contracts.mjs",
+    "deploy:arc": "npm run compile && node scripts/deploy.mjs",
+    "api:start": "node server/prediction-market-api.cjs",
+    "check": "npm run test:contracts && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/space-grotesk": "^5.2.6",
+    "@tanstack/react-query": "^5.75.5",
+    "@types/ws": "^8.18.1",
+    "axios": "^1.6.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.3",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "viem": "^2.29.2",
+    "wagmi": "^2.15.6",
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react-swc": "^3.8.1",
+    "dotenv": "^16.5.0",
+    "ganache": "^7.9.2",
+    "solc": "^0.8.30",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}
